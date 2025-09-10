@@ -3,8 +3,8 @@
 本仓库为 MixRec 的 PyTorch 复现，实现严格对齐原始 TensorFlow 版本的逻辑，支持 `mixrec` 与 `mixrec_bei` 两个变体，并提供 `auto` 模式按数据集自动选择版本（beibei→mixrec_bei，其余→mixrec）。
 
 - **论文**: [WSDM 2025] MixRec: Heterogeneous Graph Collaborative Filtering（arXiv）
-  - 链接: `https://arxiv.org/abs/2412.13825`
-- **原始实现（TensorFlow）**: `baselines-raw/MixRec-main/MixRec/`
+  - 链接: https://arxiv.org/abs/2412.13825
+- **原始实现（TensorFlow）**: https://github.com/HKUDS/MixRec
 
 #### 环境需求
 - Python 3.8+
