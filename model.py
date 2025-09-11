@@ -122,12 +122,9 @@ class MixRecTorch(nn.Module):
 				edge = fc_output.t()  # [hyperNum, emb_dim]
 				
 				# 步骤3：hyperNodes.append(adj @ hyperEdge)
-				# 原始实现中hyperEdge应该是[hyper_num, hyper_num]形状
-				edge_reshaped = edge[:self.hyper_num, :self.hyper_num]  # [hyper_num, hyper_num]
-				node = hyper @ edge_reshaped  # [N, hyper_num] @ [hyper_num, hyper_num] = [N, hyper_num]
-				# 将node从[hyper_num]维度映射回[emb_dim]维度
-				output_layer = nn.Linear(self.hyper_num, self.emb_dim, device=node.device)
-				node = output_layer(node)  # [N, hyper_num] -> [N, emb_dim]
+				# 原始实现中：adj形状[N, hyperNum]，hyperEdge形状[hyperNum, emb_dim]
+				# 直接使用矩阵乘法：[N, hyperNum] @ [hyperNum, emb_dim] = [N, emb_dim]
+				node = hyper @ edge  # [N, hyperNum] @ [hyperNum, emb_dim] = [N, emb_dim]
 			else:  # mixrec_bei版本
 				# MixRec_bei版本：简化的超图传播，直接使用激活后的结果
 				# 步骤1：hyperEdge = Activate(tf.transpose(adj) @ lats[b], self.actFunc)
